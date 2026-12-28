@@ -1,0 +1,1279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Special Surprise ❤️</title>
+
+<style>
+
+/* =================================
+   GENERAL
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle, #fff9f6, #fff0f1, #f9dfe7);
+    color: #8d3654;
+}
+
+.scene {
+    min-height: 100vh;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.start,
+.second-action,
+.back-btn {
+    border: 1px solid #d98ba5;
+    border-radius: 30px;
+    padding: 13px 25px;
+    background: #e95783;
+    color: white;
+    font: 16px Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #bd6d8a30;
+}
+
+.start {
+    position: absolute;
+    z-index: 5;
+    bottom: 8vh;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff9f7;
+    color: #a54468;
+    white-space: nowrap;
+}
+
+.second-action {
+    display: none;
+    position: absolute;
+    z-index: 6;
+    bottom: 4vh;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+/* =================================
+   STAGE 1 - INTRO HEART
+================================= */
+
+.intro-heart {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%,-50%) rotate(-45deg);
+    width: 76px;
+    height: 76px;
+    background: #e83e72;
+    opacity: 0;
+}
+
+.intro-heart::before,
+.intro-heart::after {
+    content: "";
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.intro-heart::before {
+    top: -38px;
+}
+
+.intro-heart::after {
+    left: 38px;
+}
+
+.scene.started .intro-heart {
+    animation: heart-arrive 2.2s ease forwards;
+}
+
+@keyframes heart-arrive {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) rotate(-45deg) scale(.15);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translate(-50%,-50%) rotate(-45deg) scale(1);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translate(-50%,-50%) rotate(-45deg) scale(1.08);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-50%) rotate(-45deg) scale(.05);
+    }
+
+}
+
+/* =================================
+   STAGE 2 - HEART TREE
+================================= */
+
+.tree-wrap {
+    position: absolute;
+    width: min(92vw,650px);
+    height: min(76vh,590px);
+    top: 7%;
+    opacity: 0;
+    transform: scale(.65);
+}
+
+.scene.started .tree-wrap {
+    animation: tree-in 2s 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes tree-in {
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* HEART CANOPY */
+
+.canopy {
+    position: absolute;
+    left: 50%;
+    top: 0%;
+    width: min(68vw,440px);
+    height: min(55vw,360px);
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* =================================
+   NATURAL WOODEN TRUNK
+================================= */
+
+.tree-trunk {
+    position: absolute;
+
+    width: 25px;
+    height: 46%;
+
+    left: 52%;
+    bottom: 2%;
+
+    transform: translateX(-50%);
+
+    border-radius: 45% 55% 12% 12%;
+
+    background: linear-gradient(
+        90deg,
+        #493027 0%,
+        #704535 25%,
+        #a16c50 55%,
+        #704535 85%,
+        #493027 100%
+    );
+
+    z-index: 2;
+
+    box-shadow:
+        inset 3px 0 4px #ffffff18,
+        3px 0 5px #58372f25;
+}
+
+/* SMALL WOOD GRAIN */
+
+.tree-trunk::before {
+    content: "";
+
+    position: absolute;
+
+    left: 7px;
+    top: 12%;
+
+    width: 2px;
+    height: 55%;
+
+    border-radius: 50%;
+
+    background: #d1a08055;
+}
+
+/* TREE ROOTS */
+
+.tree-roots {
+    position: absolute;
+
+    left: 52%;
+    bottom: 1.5%;
+
+    width: 100px;
+    height: 22px;
+
+    transform: translateX(-50%);
+
+    background: #765044;
+
+    clip-path: polygon(
+        50% 0,
+        65% 30%,
+        100% 75%,
+        72% 85%,
+        52% 45%,
+        45% 100%,
+        32% 100%,
+        35% 45%,
+        10% 85%,
+        0 70%,
+        38% 25%
+    );
+
+    z-index: 2;
+}
+
+/* LEFT BRANCH */
+
+.branch {
+    position: absolute;
+
+    height: 9px;
+    width: 115px;
+
+    background: linear-gradient(
+        180deg,
+        #96604c,
+        #58372f
+    );
+
+    border-radius: 50%;
+
+    left: 52%;
+    bottom: 39%;
+
+    transform-origin: left center;
+    transform: rotate(150deg);
+
+    z-index: 2;
+}
+
+/* RIGHT BRANCH */
+
+.branch.right {
+    left: 52%;
+    width: 110px;
+    transform: rotate(-30deg);
+}
+
+/* =================================
+   TREE HEARTS
+================================= */
+
+.heart {
+    position: absolute;
+
+    width: 27px;
+    height: 27px;
+
+    transform: rotate(-45deg);
+    border-radius: 4px;
+
+    background: var(--c);
+
+    box-shadow: 0 4px 8px #9b456020;
+
+    opacity: 0;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+
+    position: absolute;
+
+    width: 27px;
+    height: 27px;
+
+    border-radius: 50%;
+
+    background: var(--c);
+}
+
+.heart::before {
+    top: -13.5px;
+}
+
+.heart::after {
+    left: 13.5px;
+}
+
+/* MAIN FALLING ANIMATION */
+
+.scene.started .heart {
+
+    animation:
+        heart-fall 1.2s cubic-bezier(.2,.8,.3,1)
+        var(--fall-delay) both,
+
+        bob var(--d) ease-in-out infinite alternate
+        calc(var(--fall-delay) + 1.2s);
+
+}
+
+@keyframes heart-fall {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(-250px)
+            rotate(-45deg)
+            scale(.5);
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            translateY(12px)
+            rotate(-45deg)
+            scale(1.1);
+    }
+
+    85% {
+        transform:
+            translateY(-5px)
+            rotate(-45deg)
+            scale(.95);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            rotate(-45deg)
+            scale(1);
+    }
+
+}
+
+/* GENTLE FLOATING */
+
+@keyframes bob {
+
+    from {
+        margin-top: -2px;
+    }
+
+    to {
+        margin-top: 5px;
+    }
+
+}
+
+/* =================================
+   CONTINUOUS FALLING HEARTS
+================================= */
+
+.falling-layer {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 4;
+}
+
+.drift-heart {
+    position: absolute;
+
+    top: 25%;
+    left: var(--x);
+
+    width: var(--size);
+    height: var(--size);
+
+    background: var(--c);
+
+    border-radius: 3px;
+
+    transform: rotate(-45deg);
+
+    opacity: 0;
+
+    animation:
+        drifting-fall var(--duration)
+        linear var(--delay) infinite;
+}
+
+.drift-heart::before,
+.drift-heart::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    background: var(--c);
+}
+
+.drift-heart::before {
+    top: -50%;
+}
+
+.drift-heart::after {
+    left: 50%;
+}
+
+@keyframes drifting-fall {
+
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(-45deg);
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    75% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(65vh) rotate(250deg);
+    }
+
+}
+
+/* =================================
+   BIRTHDAY MESSAGE
+================================= */
+
+.message {
+    position: absolute;
+
+    left: 5%;
+    bottom: 9%;
+
+    width: 42%;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    color: #a13f62;
+}
+
+.scene.started .message {
+    animation: message-in 1.4s 3.2s ease forwards;
+}
+
+@keyframes message-in {
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.tiny {
+    font-size: clamp(12px,1.7vw,17px);
+    font-style: italic;
+    color: #986b70;
+}
+
+h1 {
+    font-size: clamp(29px,5vw,58px);
+    font-weight: normal;
+    font-style: italic;
+    color: #b34368;
+    margin: 10px 0;
+}
+
+.sub {
+    font-size: clamp(12px,1.5vw,16px);
+    color: #96656d;
+}
+
+/* =================================
+   SPARKLES
+================================= */
+
+.sparkle {
+    position: absolute;
+    color: #e6a2b4;
+    font-size: 20px;
+
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: .25;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2) rotate(25deg);
+    }
+
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    position: absolute;
+
+    bottom: 2.5%;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: #b47d8d;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    opacity: 0;
+}
+
+.scene.started .footer {
+    animation: message-in 1s 4s forwards;
+}
+
+/* =================================
+   STAGE 3 - LOVE SCREEN
+================================= */
+
+.love-screen {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 10;
+
+    background: radial-gradient(
+        circle,
+        #fff9f6,
+        #ffe1eb
+    );
+
+    overflow: hidden;
+
+    text-align: center;
+}
+
+.love-screen.active {
+    display: block;
+}
+
+.love-heading {
+    margin-top: 5vh;
+
+    color: #d83d70;
+
+    font-size: clamp(30px,5vw,55px);
+}
+
+/* LOVE HEART AREA */
+
+.love-heart {
+    position: absolute;
+
+    width: min(90vw,540px);
+    height: min(75vh,440px);
+
+    top: 48%;
+    left: 50%;
+
+    transform: translate(-50%,-50%);
+}
+
+/* LOVE WORDS */
+
+.love-word {
+    position: absolute;
+
+    display: block;
+
+    font-size: clamp(8px,1.35vw,11px);
+
+    font-weight: bold;
+
+    font-family: Georgia, serif;
+
+    color: var(--word-color);
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    transform: translateX(-50%);
+
+    animation: loveAppear .6s ease forwards;
+}
+
+@keyframes loveAppear {
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+.love-message {
+    position: absolute;
+
+    bottom: 8%;
+
+    width: 100%;
+
+    padding: 0 10px;
+
+    color: #a54468;
+
+    font-size: 18px;
+
+    font-style: italic;
+}
+
+.back-btn {
+    position: absolute;
+
+    bottom: 2%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    white-space: nowrap;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media(max-width:600px) {
+
+    .tree-wrap {
+        top: 10%;
+        height: 64vh;
+    }
+
+    .canopy {
+        top: 0%;
+        width: 90vw;
+        height: 65vw;
+    }
+
+    .tree-trunk {
+        width: 21px;
+        height: 46%;
+    }
+
+    .tree-roots {
+        width: 85px;
+        height: 19px;
+    }
+
+    .branch {
+        bottom: 39%;
+        width: 90px;
+    }
+
+    .branch.right {
+        width: 85px;
+    }
+
+    .heart {
+        width: 20px;
+        height: 20px;
+    }
+
+    .heart::before,
+    .heart::after {
+        width: 20px;
+        height: 20px;
+    }
+
+    .heart::before {
+        top: -10px;
+    }
+
+    .heart::after {
+        left: 10px;
+    }
+
+    .message {
+        left: 4%;
+        bottom: 13%;
+        width: 92%;
+    }
+
+    .drift-heart {
+        top: 28%;
+    }
+
+    .love-heart {
+        width: 94vw;
+        height: 65vh;
+        top: 47%;
+    }
+
+    .love-word {
+        font-size: 8px;
+    }
+
+    .love-message {
+        font-size: 15px;
+        bottom: 9%;
+    }
+
+    .second-action {
+        bottom: 4vh;
+        font-size: 14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     MAIN BIRTHDAY SCREEN
+================================= -->
+
+<div class="scene" id="scene">
+
+    <!-- INTRO HEART -->
+
+    <div class="intro-heart"></div>
+
+    <!-- HEART TREE -->
+
+    <div class="tree-wrap">
+
+        <div class="canopy" id="canopy"></div>
+
+        <div class="branch"></div>
+
+        <div class="branch right"></div>
+
+        <div class="tree-trunk"></div>
+
+        <div class="tree-roots"></div>
+
+    </div>
+
+    <!-- CONTINUOUS FALLING HEARTS -->
+
+    <div class="falling-layer" id="fallingLayer"></div>
+
+    <!-- BIRTHDAY MESSAGE -->
+
+    <div class="message">
+
+        <p class="tiny">
+            Today, the whole world feels a little brighter...
+        </p>
+
+        <h1>Thank You for Making Every Moment Beautiful, My Cupcake! 💗</h1>
+
+        <p class="sub">
+            To my favourite person, my sweetest cupcake! 🧁💕
+
+I don't know how to put into words how much you mean to me, but I hope you never forget how special you are.
+
+Thank you for staying by my side, for making me smile even on my worst days, and for turning ordinary moments into beautiful memories. Your presence makes everything feel a little better, and your smile is honestly one of my favourite things in this world.
+
+I may not always find the perfect words to express my feelings, but I promise that you will always have a special place in my heart.
+
+No matter how many ups and downs life brings, I want to keep making memories with you, laughing with you, annoying you, and loving you a little more every single day.
+
+I'm so lucky to have you. I love you, my cupcake! ❤️
+        </p>
+
+    </div>
+
+    <!-- SPARKLES -->
+
+    <span class="sparkle" style="top:18%;left:14%">✧</span>
+
+    <span class="sparkle" style="top:28%;right:13%">✦</span>
+
+    <span class="sparkle" style="bottom:25%;right:17%">✧</span>
+
+    <span class="sparkle" style="top:62%;left:9%">✦</span>
+
+    <!-- FIRST BUTTON -->
+
+    <button class="start" id="start">
+        Open your surprise 💌
+    </button>
+
+    <!-- SECOND BUTTON -->
+
+    <button class="second-action" id="loveBtn">
+        One more surprise for you 💌
+    </button>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        MADE WITH LOVE · JUST FOR YOU
+    </div>
+
+</div>
+
+
+<!-- =================================
+     STAGE 3 - LOVE HEART SCREEN
+================================= -->
+
+<div class="love-screen" id="loveScreen">
+
+    <h1 class="love-heading">
+        I LOVE YOU ❤️
+    </h1>
+
+    <div class="love-heart" id="loveHeart"></div>
+
+    <p class="love-message">
+        Every little heart belongs to you. 💗
+    </p>
+
+    <button class="back-btn" id="backBtn">
+        Back to your surprise
+    </button>
+
+</div>
+
+
+<script>
+
+/* ===================================
+   1. CREATE TREE HEART POSITIONS
+=================================== */
+
+const canopy = document.getElementById("canopy");
+
+const colors = [
+    "#ed7897",
+    "#f3a1b4",
+    "#f6c0a7",
+    "#e95783",
+    "#f7d4c5",
+    "#d95b83",
+    "#f2b5c6"
+];
+
+const points = [];
+
+for (let y = -1.25; y <= 1.25; y += .19) {
+
+    for (let x = -1.35; x <= 1.35; x += .19) {
+
+        const xx = x*x + y*y - 1;
+
+        if (xx*xx*xx - x*x*y*y*y <= 0) {
+
+            points.push([x,y]);
+
+        }
+
+    }
+
+}
+
+
+/* ===================================
+   2. CREATE FALLING TREE HEARTS
+=================================== */
+
+points.forEach(([x,y], index) => {
+
+    const el = document.createElement("span");
+
+    el.className = "heart";
+
+    el.style.left =
+        `calc(50% + ${x*145}px)`;
+
+    el.style.top =
+        `calc(48% + ${y*112}px)`;
+
+    // Random heart colours
+
+    el.style.setProperty(
+        "--c",
+        colors[Math.floor(Math.random()*colors.length)]
+    );
+
+    // Floating speed
+
+    el.style.setProperty(
+        "--d",
+        `${1.3 + Math.random()*1.8}s`
+    );
+
+    // Sequential falling delay
+
+    el.style.setProperty(
+        "--fall-delay",
+        `${1.8 + index * 0.025}s`
+    );
+
+    canopy.appendChild(el);
+
+});
+
+
+/* ===================================
+   3. CONTINUOUS FALLING HEARTS
+=================================== */
+
+function createFallingHearts() {
+
+    const layer = document.getElementById("fallingLayer");
+
+    layer.innerHTML = "";
+
+    const fallingColors = [
+        "#ed7897",
+        "#f3a1b4",
+        "#e95783",
+        "#f7d4c5",
+        "#d95b83"
+    ];
+
+    // Create a few floating hearts
+
+    for (let i = 0; i < 12; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.className = "drift-heart";
+
+        // Random horizontal position
+
+        heart.style.setProperty(
+            "--x",
+            `${25 + Math.random()*50}%`
+        );
+
+        // Random heart size
+
+        heart.style.setProperty(
+            "--size",
+            `${9 + Math.random()*9}px`
+        );
+
+        // Random colour
+
+        heart.style.setProperty(
+            "--c",
+            fallingColors[
+                Math.floor(Math.random()*fallingColors.length)
+            ]
+        );
+
+        // Falling duration
+
+        heart.style.setProperty(
+            "--duration",
+            `${4 + Math.random()*5}s`
+        );
+
+        // Random starting delay
+
+        heart.style.setProperty(
+            "--delay",
+            `${Math.random()*8}s`
+        );
+
+        layer.appendChild(heart);
+
+    }
+
+}
+
+
+/* ===================================
+   4. FIRST SURPRISE BUTTON
+=================================== */
+
+const startBtn = document.getElementById("start");
+
+const loveBtn = document.getElementById("loveBtn");
+
+const scene = document.getElementById("scene");
+
+let buttonTimer;
+
+startBtn.addEventListener("click", () => {
+
+    clearTimeout(buttonTimer);
+
+    // Start tree animation
+
+    scene.classList.remove("started");
+
+    void scene.offsetWidth;
+
+    scene.classList.add("started");
+
+    // Hide first button
+
+    startBtn.style.display = "none";
+
+    // Hide second button initially
+
+    loveBtn.style.display = "none";
+
+    // Start continuous falling hearts
+
+    createFallingHearts();
+
+    // Show second button after main tree forms
+
+    buttonTimer = setTimeout(() => {
+
+        loveBtn.style.display = "block";
+
+    }, 8500);
+
+});
+
+
+/* ===================================
+   5. CREATE MATHEMATICAL LOVE HEART
+=================================== */
+
+const loveScreen = document.getElementById("loveScreen");
+
+const loveHeart = document.getElementById("loveHeart");
+
+
+function createLoveHeart() {
+
+    loveHeart.innerHTML = "";
+
+    const wordColors = [
+        "#e83e72",
+        "#d83d70",
+        "#f17c9d",
+        "#bd4772",
+        "#e65a85"
+    ];
+
+    const width = loveHeart.clientWidth;
+
+    // Mathematical heart boundary
+
+    const boundary = [];
+
+    for (
+        let t = 0;
+        t <= Math.PI * 2 + 0.01;
+        t += 0.005
+    ) {
+
+        const x =
+            16 * Math.pow(Math.sin(t), 3);
+
+        const y =
+            13 * Math.cos(t)
+            - 5 * Math.cos(2*t)
+            - 2 * Math.cos(3*t)
+            - Math.cos(4*t);
+
+        boundary.push({x,y});
+
+    }
+
+    const minY = -17;
+
+    const maxY = 12.5;
+
+    let wordIndex = 0;
+
+    // Create horizontal rows
+
+    for (
+        let y = maxY;
+        y >= minY;
+        y -= 1.15
+    ) {
+
+        const intersections = [];
+
+        // Find heart boundary intersections
+
+        for (
+            let i = 0;
+            i < boundary.length - 1;
+            i++
+        ) {
+
+            const a = boundary[i];
+
+            const b = boundary[i+1];
+
+            if (
+                (a.y <= y && b.y > y) ||
+                (b.y <= y && a.y > y)
+            ) {
+
+                const x =
+                    a.x +
+                    (y-a.y) *
+                    (b.x-a.x) /
+                    (b.y-a.y);
+
+                intersections.push(x);
+
+            }
+
+        }
+
+        intersections.sort((a,b) => a-b);
+
+        // Preserve the two upper heart lobes
+
+        for (
+            let j = 0;
+            j < intersections.length - 1;
+            j += 2
+        ) {
+
+            const left = intersections[j];
+
+            const right = intersections[j+1];
+
+            const intervalWidth =
+                (right-left) / 32 * width;
+
+            const wordWidth = 68;
+
+            const count = Math.floor(
+                intervalWidth / wordWidth
+            );
+
+            if (count < 1) continue;
+
+            // Add I LOVE YOU words
+
+            for (let k = 0; k < count; k++) {
+
+                const word = document.createElement("span");
+
+                word.className = "love-word";
+
+                word.textContent = "I LOVE YOU";
+
+                const x =
+                    left +
+                    (right-left) *
+                    (k+0.5) / count;
+
+                word.style.left =
+                    `${50 + (x/32)*100}%`;
+
+                word.style.top =
+                    `${5 + ((maxY-y)/(maxY-minY))*90}%`;
+
+                // Random romantic colours
+
+                word.style.setProperty(
+                    "--word-color",
+                    wordColors[
+                        Math.floor(Math.random()*wordColors.length)
+                    ]
+                );
+
+                // Sequential appearance
+
+                word.style.animationDelay =
+                    `${wordIndex * 0.025}s`;
+
+                loveHeart.appendChild(word);
+
+                wordIndex++;
+
+            }
+
+        }
+
+    }
+
+}
+
+
+/* ===================================
+   6. SECOND SURPRISE BUTTON
+=================================== */
+
+loveBtn.addEventListener("click", () => {
+
+    loveScreen.classList.add("active");
+
+    createLoveHeart();
+
+});
+
+
+/* ===================================
+   7. BACK BUTTON
+=================================== */
+
+document.getElementById("backBtn").addEventListener("click", () => {
+
+    loveScreen.classList.remove("active");
+
+});
+
+</script>
+
+</body>
+</html>
